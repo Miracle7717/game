@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block title %}Результаты — Anime Battles{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h1>Результаты</h1>
+  <a class="btn btn-primary" href="{% url 'battles:result_create' %}">Добавить результат</a>
+</div>
+
+{% if object_list %}
+  <table class="table">
+    <thead><tr><th>Бой</th><th>Персонаж</th><th>Очки</th><th>Победитель</th></tr></thead>
+    <tbody>
+      {% for r in object_list %}
+      <tr>
+        <td>{{ r.battle }}</td>
+        <td>{{ r.character }}</td>
+        <td>{{ r.points }}</td>
+        <td>{% if r.is_winner %}Да{% else %}Нет{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Результаты не найдены.</p>
+{% endif %}
+{% endblock %}

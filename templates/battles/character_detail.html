@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}
+{% block title %}{{ object.name }} — Персонаж{% endblock %}
+{% block content %}
+<h1>{{ object.name }}</h1>
+<p><strong>Алиас:</strong> {{ object.alias }}</p>
+<p><strong>Сила:</strong> {{ object.power }}</p>
+<p>{{ object.bio }}</p>
+<a href="{% url 'battles:character_update' object.pk %}" class="btn btn-secondary">Редактировать</a>
+{% endblock %}

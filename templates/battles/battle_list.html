@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block title %}Бои — Anime Battles{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Бои</h1>
+  <a class="btn btn-primary" href="{% url 'battles:battle_create' %}">Создать бой</a>
+</div>
+
+{% if object_list %}
+  <div class="list-group">
+    {% for battle in object_list %}
+      <a href="{{ battle.get_absolute_url }}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ battle.title }}</h5>
+          <small>{% if battle.date %}{{ battle.date }}{% endif %}</small>
+        </div>
+        <p class="mb-1">{{ battle.description|truncatechars:150 }}</p>
+        <small>Уровень: {{ battle.level }}</small>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Бои не найдены.</p>
+{% endif %}
+{% endblock %}

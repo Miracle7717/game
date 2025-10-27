@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block title %}Уровни — Anime Battles{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h1>Уровни</h1>
+  <a class="btn btn-primary" href="{% url 'battles:level_create' %}">Добавить уровень</a>
+</div>
+
+{% if object_list %}
+  <ul class="list-group">
+    {% for lvl in object_list %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ lvl.name }} <span class="badge bg-secondary rounded-pill">diff {{ lvl.difficulty }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Уровни не найдены.</p>
+{% endif %}
+{% endblock %}

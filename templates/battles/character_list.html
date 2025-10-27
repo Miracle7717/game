@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+{% block title %}Персонажи — Anime Battles{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Персонажи</h1>
+  <a class="btn btn-primary" href="{% url 'battles:character_create' %}">Добавить персонажа</a>
+</div>
+
+{% if object_list %}
+  <div class="row">
+    {% for ch in object_list %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          {% if ch.avatar %}
+          <img src="{{ ch.avatar.url }}" class="card-img-top" alt="{{ ch.name }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ ch.name }}</h5>
+            <p class="card-text">{{ ch.bio|truncatechars:120 }}</p>
+            <a href="{% url 'battles:character_detail' ch.pk %}" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Персонажи не найдены.</p>
+{% endif %}
+{% endblock %}
